@@ -41,10 +41,10 @@ export const site = {
   email: 'bessypbabu@gmail.com',
   github: 'https://github.com/BessyPBabu',
   linkedin: 'https://linkedin.com/in/bessypbabu',
-  resume: '/Bessy_P_Babu_Resume.pdf',
+  resume: '/Bessy_P_Babu_Full_Stack_Developer_Resume.pdf',
   headshotAlt: 'Portrait of Bessy P Babu, Python full stack developer',
   workingAlt: 'Bessy P Babu working at a laptop',
-  footer: '© 2026 Bessy P Babu · Built with React and Tailwind.',
+  footer: '© 2026 Bessy P Babu',
 }
 
 export const nav = [
@@ -58,8 +58,8 @@ export const nav = [
 
 export const stats = [
   { value: '3', label: 'production-style projects' },
-  { value: '2,600+', label: 'automated tests' },
-  { value: '148', label: 'REST endpoints built' },
+  { value: '8,300+', label: 'automated tests' },
+  { value: '200+', label: 'REST endpoints built' },
   { value: '4', label: 'person team led' },
   { value: '1', label: 'paper published' },
 ]
@@ -68,7 +68,7 @@ export const sections = {
   about: { num: '01', label: 'About', title: 'Complete products, end to end' },
   journey: { num: '02', label: 'Journey', title: 'How I got here' },
   projects: { num: '03', label: 'Projects', title: 'Selected work' },
-  notes: { num: '04', label: 'Engineering Notes', title: 'Bugs I solved, and how' },
+  notes: { num: '04', label: 'Debugging', title: 'Hard bugs, and how I found them' },
   process: { num: '05', label: 'How I Work', title: 'A process I repeat on every project' },
   skills: { num: '06', label: 'Skills', title: 'Tools, and where I used them' },
   beyond: { num: '07', label: 'Beyond Code', title: 'Years spent working with people' },
@@ -93,19 +93,19 @@ export const about = {
 // Newest first.
 export const journey = [
   {
-    when: 'Oct 2026',
-    title: 'Team Lead & Backend Developer, HireD (Brototype Buildathon)',
-    text: 'Led a 4-person team to deliver every P0 requirement of a 3-app product in 4 weeks.',
+    when: 'Oct – Dec 2026',
+    title: 'Team Lead & Backend Developer, HireD (Brototype Buildathon 2026)',
+    text: 'Led a 4-person team to the top 5 of 42 teams, building four connected products in six weeks across two phases, and presented in the finals.',
   },
   {
     when: '2026',
     title: 'CarbonSentry',
-    text: 'Built and deployed CarbonSentry solo, an AI-powered carbon compliance SaaS, live on AWS.',
+    text: 'Built and deployed CarbonSentry solo, an AI-powered supplier carbon compliance SaaS with 4,000+ automated tests.',
   },
   {
     when: '2024',
     title: 'Full Stack Web Development Program, Brototype, Kochi',
-    text: 'Python, Django, React. Rebuilt my skills from the fundamentals up through hands-on projects, weekly technical reviews with senior developers, and interaction sessions with the CEO on how the software industry works.',
+    text: 'Python, Django, React. Rebuilt my skills from the fundamentals up through hands-on projects and weekly technical reviews with senior developers.',
   },
   {
     when: '2020–2023',
@@ -128,26 +128,30 @@ export const projects: Project[] = [
   {
     id: 'carbonsentry',
     title: 'CarbonSentry',
-    subtitle: 'AI Supply-Chain Carbon Compliance SaaS',
+    subtitle: 'AI-Powered Supplier Carbon Compliance Platform',
     role: 'Solo developer',
     year: '2026',
     problem:
-      'Companies must collect and verify emission certificates from hundreds of vendors for SEBI BRSR Core and EU CBAM reporting, usually by hand in spreadsheets.',
+      'Companies must collect and verify emission certificates from hundreds of vendors for SEBI BRSR Core and EU CBAM reporting, usually by hand in spreadsheets. CarbonSentry lets vendors upload certificates and reports, has Gemini read and validate them, and gives compliance officers a review queue, live chat with vendors and audit-ready PDF reports.',
     highlights: [
-      '11 modules with per-organisation data isolation and 3 roles enforced on every API endpoint',
+      'Multi-tenant SaaS with 11 modules, per-organisation data isolation and 3 roles (Admin, Officer, Viewer) enforced on every API endpoint',
+      'Invite-based onboarding with email OTP verification, OTP-secured vendor access links and a full audit trail',
       'LangChain + Gemini 2.5 Flash with Pydantic-validated structured outputs; every prompt and response stored in an AI audit log',
+      'Low-confidence results go to a human review queue, and every decision is recorded with a reasoning trace',
       'Celery tasks with retries, backoff, time limits, acks_late and prefetch=1 for reliability',
-      'Real-time officer–vendor chat over JWT-authenticated WebSockets',
+      'Real-time officer–vendor chat over JWT-authenticated WebSockets (Django Channels and Redis)',
+      'Vendor risk scoring, compliance dashboards, PDF reports in five formats with an approval workflow, and a carbon regulations knowledge hub',
+      'Prometheus and Grafana monitoring of API and AI usage; 4,000+ automated tests (3,669 pytest, 525 Vitest)',
     ],
     stats: [
       { value: '11', label: 'modules' },
-      { value: '271', label: 'tests' },
+      { value: '4,000+', label: 'tests' },
       { value: '5–12 s', label: 'per document' },
     ],
-    tech: ['Django', 'DRF', 'React', 'PostgreSQL', 'Celery', 'Redis', 'Django Channels', 'LangChain', 'Gemini', 'Docker', 'AWS EC2'],
+    tech: ['Django 5.2', 'DRF', 'React 19', 'Vite', 'PostgreSQL', 'Celery', 'Redis', 'Django Channels', 'LangChain', 'Gemini', 'Prometheus', 'Grafana', 'Docker', 'Vercel', 'Render', 'Cloudflare R2'],
     links: [
-      { label: 'Live demo', href: 'https://carbonsentry.bessypbabu.online' },
-      { label: 'GitHub', href: 'https://github.com/BessyPBabu/Carbonsentry-backend' },
+      { label: 'Demo Video', href: 'https://carbonsentry.bessypbabu.online' },
+      { label: 'GitHub', href: 'https://github.com/BessyPBabu/Carbonsentry-Main.git' },
     ],
     diagrams: [
       {
@@ -170,14 +174,14 @@ export const projects: Project[] = [
         kind: 'layers',
         title: 'Deployment',
         aria:
-          'Deployment diagram. An Nginx reverse proxy fronts a React frontend and a Django plus Daphne service serving REST and WebSockets. Django uses PostgreSQL and Redis, and a Celery worker consumes tasks. Six Docker Compose services on AWS EC2 with HTTPS.',
+          'Deployment diagram. A React and Vite frontend on Vercel calls a Django plus Daphne service on Render serving REST and WebSockets. Django uses PostgreSQL and Redis, a Celery worker on Render consumes tasks, media is stored on Cloudflare R2, and Prometheus and Grafana monitor API and AI usage.',
         layers: [
-          { name: 'Edge', nodes: [{ label: 'Nginx reverse proxy' }] },
-          { name: 'App', nodes: [{ label: 'React frontend' }, { label: 'Django + Daphne', note: 'REST + WebSockets' }] },
-          { name: 'Data', nodes: [{ label: 'PostgreSQL' }, { label: 'Redis' }] },
-          { name: 'Workers', nodes: [{ label: 'Celery worker' }] },
+          { name: 'Frontend', nodes: [{ label: 'React + Vite', note: 'Vercel' }] },
+          { name: 'App', nodes: [{ label: 'Django + Daphne', note: 'REST + WebSockets, Render' }, { label: 'Celery worker', note: 'Render' }] },
+          { name: 'Data', nodes: [{ label: 'PostgreSQL' }, { label: 'Redis' }, { label: 'Cloudflare R2', note: 'media' }] },
+          { name: 'Monitoring', nodes: [{ label: 'Prometheus' }, { label: 'Grafana', note: 'API and AI usage' }] },
         ],
-        note: '6 Docker Compose services on AWS EC2 with HTTPS',
+        
         wide: true,
       },
     ],
@@ -185,44 +189,57 @@ export const projects: Project[] = [
   {
     id: 'hired',
     title: 'HireD',
-    subtitle: 'B2B Driver-Hire and Dispatch Platform',
+    subtitle: 'B2B Operations Platform',
     role: 'Team Lead & Backend Developer',
-    year: 'Oct 2026',
+    year: 'Oct – Dec 2026 · Top 5 of 42 teams',
     problem:
-      'Partner companies need verified drivers for trips, with transparent tracking, fair driver pay and month-end billing they can trust.',
+      'A real client needed to move daily operations off phone calls and spreadsheets onto one platform. My team, Caffeine Coders, built four connected products in six weeks across two development phases in Brototype Buildathon 2026, reached the top 5 of 42 teams and presented in the finals.',
     highlights: [
-      'Led a 4-person team (2 React, 1 Flutter); split work into modules, set the Git and PR workflow, wrote the architecture, API and database documentation',
-      'Money rules enforced in the database: exactly-once payouts, append-only wallet ledger and audit log',
-      'JWT refresh-token rotation with reuse detection, Argon2 hashing, partner data isolation, 120-second signed links for private files',
+      'Led a 4-person team (2 web, 1 mobile): planning, module ownership, API contracts agreed early so web and mobile could build in parallel, code reviews and the Git and PR workflow',
+      'Backend as a modular monolith: 16 Django apps with strict layers (views, serializers, services, selectors, models), REST and WebSocket served from one ASGI server (Daphne)',
+      'Critical rules enforced in PostgreSQL itself with constraints, triggers and row locks; append-only ledger and audit records, so a bug or a manual query cannot break them',
+      'JWT refresh-token rotation with reuse detection, token versioning that ends every session instantly on REST and WebSocket alike, Argon2 hashing, hashed single-use invite and reset links, role- and region-scoped access',
+      'Transactional email outbox: a failed send never loses data and a rolled-back action never sends mail; 10 scheduled Celery jobs, live WebSocket updates and Firebase push notifications',
+      'Business values are admin-configurable, versioned with an effective date, a reason and an audit trail, so they change without a deployment',
+      '4,200+ automated tests across the backend, both portals and the mobile app; wrote the architecture, API, database and workflow documentation',
       'AI-assisted development (Claude Code) that I directed and reviewed',
     ],
     stats: [
-      { value: '148', label: 'endpoints' },
-      { value: '28', label: 'tables' },
-      { value: '2,313', label: 'backend tests' },
+      { value: '200+', label: 'endpoints' },
+      { value: '63', label: 'tables' },
+      { value: '4,200+', label: 'tests' },
     ],
-    tech: ['Django 5.2', 'DRF', 'PostgreSQL 16', 'Channels', 'Celery', 'Redis', 'React 19', 'Flutter'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Buildathon-HireD-Brototype-2026/Caffeine-Coders' }],
+    tech: ['Django 5.2', 'DRF', 'PostgreSQL 16', 'Channels', 'Daphne', 'Celery', 'Redis', 'React 19', 'TypeScript', 'Tailwind CSS', 'Flutter', 'Riverpod', 'Firebase', 'Docker'],
+    // Private repository under the client's ownership; architecture details available on request.
+    links: [],
     diagrams: [
       {
         kind: 'layers',
         title: 'System',
         aria:
-          'System diagram. An admin portal and a partner portal in React and a Flutter driver app call a Django REST API with 14 apps and 148 endpoints, and Django Channels for live tracking and notifications. These use PostgreSQL 16 with 28 tables, triggers and constraints, and Celery with Redis for an email outbox with retry.',
+          'System diagram. An admin portal and a B2B partner portal in React and TypeScript, and an Android app in Flutter, call a Django REST API with 16 apps and over 200 endpoints, and Django Channels with 2 WebSocket endpoints, served by Daphne. These use PostgreSQL 16 with 63 tables, constraints and triggers, Celery with Redis for the email outbox and 10 scheduled jobs, and private file storage with short-lived signed links.',
         layers: [
-          { name: 'Clients', nodes: [{ label: 'Admin portal', note: 'React' }, { label: 'Partner portal', note: 'React' }, { label: 'Driver app', note: 'Flutter' }] },
           {
-            name: 'API',
+            name: 'Clients',
             nodes: [
-              { label: 'Django REST API', note: '14 apps, 148 endpoints' },
-              { label: 'Django Channels', note: 'live tracking, notifications' },
+              { label: 'Admin portal', note: 'React + TypeScript' },
+              { label: 'B2B portal', note: 'React + TypeScript' },
+              { label: 'Android app', note: 'Flutter' },
+            ],
+          },
+          {
+            name: 'API (Daphne, ASGI)',
+            nodes: [
+              { label: 'Django REST API', note: '16 apps, 200+ endpoints' },
+              { label: 'Django Channels', note: '2 WebSocket endpoints' },
             ],
           },
           {
             name: 'Data and jobs',
             nodes: [
-              { label: 'PostgreSQL 16', note: '28 tables, triggers, constraints' },
-              { label: 'Celery + Redis', note: 'email outbox with retry' },
+              { label: 'PostgreSQL 16', note: '63 tables, constraints, triggers' },
+              { label: 'Celery + Redis', note: 'email outbox, 10 scheduled jobs' },
+              { label: 'Private storage', note: 'short-lived signed links' },
             ],
           },
         ],
@@ -230,19 +247,18 @@ export const projects: Project[] = [
       {
         kind: 'flow',
         layout: 'wrap',
-        title: 'Order to payout',
+        title: 'Safe writes under retries',
         aria:
-          'Order lifecycle. Order, accepted, trip assigned, trip running, closed, payout credited once, month-end statement, two-admin verification.',
+          'Safe write flow. A request arrives, the idempotency key is checked, the row is locked, the change and an outbox row are written in one transaction, the transaction commits, and a Celery worker then sends the email with retries.',
         steps: [
-          { label: 'Order' },
-          { label: 'Accepted' },
-          { label: 'Trip assigned' },
-          { label: 'Trip running' },
-          { label: 'Closed' },
-          { label: 'Payout credited once' },
-          { label: 'Month-end statement' },
-          { label: 'Two-admin verification' },
+          { label: 'Request' },
+          { label: 'Idempotency key check' },
+          { label: 'Row lock' },
+          { label: 'Change + outbox row', note: 'one transaction' },
+          { label: 'Commit' },
+          { label: 'Celery sends email', note: 'with retries' },
         ],
+        note: 'Double taps and retries change nothing twice; a rollback sends no mail',
       },
     ],
   },
@@ -265,7 +281,10 @@ export const projects: Project[] = [
     ],
     tech: ['Django 5', 'PostgreSQL', 'Bootstrap', 'jQuery', 'Razorpay'],
     // TODO: add the GitHub link, e.g. { label: 'GitHub', href: 'https://github.com/BessyPBabu/...' }
-    links: [],
+    links: [
+      { label: 'Demo Video', href: 'https://carbonsentry.bessypbabu.online' },
+      { label: 'GitHub', href: 'https://github.com/BessyPBabu/audiobliss.git' },
+    ],
     diagrams: [
       {
         kind: 'flow',
@@ -300,52 +319,31 @@ export const projects: Project[] = [
   },
 ]
 
+// Three bug stories, one per project. Keep them short: what users saw, why it was hard, the fix, the lesson.
 export const notes = [
   {
     project: 'CarbonSentry',
-    problem: 'Every vendor showed "low" risk.',
-    cause: "Risk was calculated before validation statuses were committed.",
-    fix: "Moved the calculation after commit, into the pipeline's completion and failure handlers.",
-  },
-  {
-    project: 'CarbonSentry',
-    problem: 'Reports showed zero document counts.',
-    cause: 'The compliance engine used short keys while the PDF exporter and UI expected long keys.',
-    fix: 'Aligned one data contract across backend, PDF and UI.',
-  },
-  {
-    project: 'CarbonSentry',
-    problem: 'Valid 0 confidence scores were replaced by defaults.',
-    cause: 'Falsy-zero checks.',
-    fix: 'Switched to explicit None checks with regression tests.',
-  },
-  {
-    project: 'CarbonSentry',
-    problem: 'Nginx 502 errors after container rebuilds.',
-    cause: 'Stale Docker DNS.',
-    fix: 'Fixed upstream resolution and WebSocket proxying.',
-  },
-  {
-    project: 'CarbonSentry',
-    problem: 'Monitoring blind spot.',
-    cause: 'AI metrics were recorded in the Celery worker but Prometheus scraped only the web container.',
-    fix: 'Added a worker metrics endpoint and org-scoped metrics.',
+    title: 'Every vendor looked safe',
+    saw: 'The risk dashboard showed every vendor as low risk, even vendors with rejected documents.',
+    story:
+      'There was no error and the numbers looked believable, which made it easy to miss. I traced the Celery pipeline step by step and found the risk score was calculated before the validation results were committed, so it always read stale data. I moved the calculation into the pipeline\'s completion and failure handlers, after the commit.',
+    lesson: 'In async pipelines, check when data is committed, not just whether the code runs.',
   },
   {
     project: 'AudioBliss',
-    problem: 'Payments authorised but never captured.',
-    cause: 'Missing capture step.',
-    fix: 'Added capture with signature verification and wallet credit-back if fulfilment fails.',
-  },
-  {
-    project: 'AudioBliss',
-    problem: 'Orders lost when customers closed the browser after paying.',
-    fix: 'Added a signature-verified, duplicate-safe Razorpay webhook.',
+    title: 'Customers paid, but the money never arrived',
+    saw: 'Orders looked paid in the store, but Razorpay payments stayed authorised and were never captured. Orders were also lost when a customer closed the browser right after paying.',
+    story:
+      'I found both while auditing my own payment code. The capture step was missing, and the order was confirmed only by the browser redirect. I added capture with signature verification and a wallet credit-back if fulfilment fails, plus a signature-verified, duplicate-safe webhook so the order is confirmed even if the browser closes.',
+    lesson: 'A payment is done only when the server has captured and confirmed it.',
   },
   {
     project: 'HireD',
-    problem: 'Risk of paying a driver twice.',
-    fix: 'Enforced exactly-once payout with database constraints and triggers.',
+    title: 'The same request, twice',
+    saw: 'On a slow mobile network, a double tap or an automatic retry can send the same action twice.',
+    story:
+      'Checks in application code pass for both requests when they arrive at the same moment, so they can\'t stop duplicates on their own. I designed this out in PostgreSQL itself: row locks, unique keys and idempotency keys, so the second request changes nothing.',
+    lesson: 'Design for ordinary failures: retries, duplicates and simultaneous requests.',
   },
 ]
 
@@ -362,7 +360,7 @@ export const skills = [
   {
     group: 'Backend',
     items: ['Python', 'Django', 'DRF', 'Channels', 'Celery', 'Redis', 'JWT', 'RBAC', 'multi-tenancy'],
-    usedFor: '148-endpoint API, real-time tracking, background AI tasks',
+    usedFor: '200+-endpoint API, real-time updates, background AI tasks, scheduled jobs',
   },
   {
     group: 'AI / LLM',
@@ -371,23 +369,23 @@ export const skills = [
   },
   {
     group: 'Frontend',
-    items: ['React', 'TypeScript basics', 'JavaScript', 'Tailwind CSS'],
+    items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS'],
     usedFor: 'role-based dashboards',
   },
   { group: 'Database', items: ['PostgreSQL'], usedFor: 'triggers, constraints, views, ledger tables' },
   {
     group: 'Testing',
-    items: ['pytest', 'Jest', 'React Testing Library'],
-    usedFor: '2,600+ tests across projects',
+    items: ['pytest', 'Vitest', 'Jest', 'React Testing Library'],
+    usedFor: '8,300+ tests across projects',
   },
   {
     group: 'DevOps',
-    items: ['Docker', 'Nginx', 'AWS EC2', 'Vercel', 'Render', 'Git'],
+    items: ['Docker', 'Nginx', 'AWS EC2', 'Vercel', 'Render', 'Cloudflare R2', 'Prometheus', 'Grafana', 'Git'],
     usedFor: 'production deployment with HTTPS',
   },
 ]
 
-export const learning = ['System design', 'DSA in Python', 'Prometheus & Grafana']
+export const learning = ['System design', 'DSA in Python']
 
 export const beyond = {
   text: 'Before returning to tech, I spent three years working directly with people: guiding students through study-abroad decisions and handling customer service. It taught me to listen first, manage expectations and explain things simply. As a developer, that shows up in how I write documentation, lead a team, and explain my design decisions to senior developers in code reviews.',
